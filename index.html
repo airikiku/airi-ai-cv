@@ -175,7 +175,12 @@
     </div>
     <div class="ai-chat-compose"><label for="ai-question">質問を入力</label><textarea id="ai-question" rows="3" placeholder="菊 愛莉の経歴について質問する"></textarea><div class="ai-chat-compose-bottom"><small>UIプレビュー · 回答機能は未接続です</small><button type="button" data-ai-preview-submit data-preview-message="これはUIプレビューです。送信機能はまだ接続していません。">送信 ↗</button></div><p class="ai-inline-preview-note" aria-live="polite"></p></div>
     <div class="ai-chat-feature" id="ai-chat-match" role="tabpanel" hidden><span class="ai-chat-feature-kicker">JOB MATCH</span><h3>求人票と経験を照合する。</h3><p>求人票とリモート勤務の可否を入力してください。経験との接点、強み、確認事項を整理する予定です。</p><div class="ai-inline-form"><label for="ai-chat-jd">求人票の本文</label><textarea id="ai-chat-jd" placeholder="仕事内容・必須条件などを貼り付ける"></textarea><label class="ai-file-drop" for="ai-chat-file">PDF・DOCX・TXTを添付<input id="ai-chat-file" type="file" accept=".pdf,.docx,.txt"></label><span class="ai-inline-field-label">この職種はリモート勤務が可能ですか？</span><div class="ai-choice-row"><label><input type="radio" name="ai-chat-remote" value="yes"><span>はい</span></label><label><input type="radio" name="ai-chat-remote" value="no"><span>いいえ</span></label><label><input type="radio" name="ai-chat-remote" value="unknown" checked><span>不明</span></label></div><button class="ai-inline-action" type="button" data-ai-preview-submit data-preview-message="これはUIプレビューです。マッチング機能はまだ接続していません。">マッチを確認</button><p class="ai-inline-preview-note" aria-live="polite"></p></div></div>
-    <div class="ai-chat-feature" id="ai-chat-book" role="tabpanel" hidden><span class="ai-chat-feature-kicker">ONLINE MEETING</span><h3>詳しい話は、オンラインで。</h3><p>経験や事業課題について直接話したい方は、空いている日時を選んでご予約ください。</p><a class="ai-inline-action" href="https://timerex.net/s/kikuairi.jp_36e4/bf2015f1" target="_blank" rel="noopener noreferrer">オンライン会議を予約 ↗</a><div class="ai-booking-note">TimeRex · 45 min · Online</div></div>
+    <div class="ai-chat-feature ai-booking-view" id="ai-chat-book" role="tabpanel" hidden>
+      <div class="ai-booking-lead"><span class="ai-chat-feature-kicker">03 / ONLINE MEETING</span><h3>対話から、次の可能性へ。</h3><p>採用ポジションや事業課題について、オンラインで直接お話ししましょう。</p></div>
+      <div class="ai-booking-facts" aria-label="面談形式"><div><span>FORMAT</span><strong>オンライン</strong></div><div><span>DURATION</span><strong>45分</strong></div></div>
+      <div class="ai-booking-topics"><h4>お話しできること</h4><ul><li>これまでの経験と具体的な役割</li><li>募集ポジションとの接点</li><li>海外市場参入・グロースの課題</li></ul></div>
+      <div class="ai-booking-cta"><a class="ai-inline-action" href="https://timerex.net/s/kikuairi.jp_36e4/bf2015f1" target="_blank" rel="noopener noreferrer">空いている日時を見る <span aria-hidden="true">↗</span></a><p>TimeRex の予約ページが別タブで開きます。</p></div>
+    </div>
   </aside>
   </main>
 <footer class="footer shell">
