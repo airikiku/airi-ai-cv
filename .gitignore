@@ -1,0 +1,10 @@
+.DS_Store
+Airi-Kiku-CV-download.html
+Airi-Kiku-CV-offline.html
+style/
+assets/airi-portrait-reference.png
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel/
