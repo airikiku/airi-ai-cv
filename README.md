@@ -2,7 +2,9 @@
 
 Independent copy of the published Airi Kiku CV, with AI Q&A, job matching, and booking designed inside the existing Japanese and English CV pages. The original `airi-cv` repository is untouched.
 
-The interface at `index.html#ai` and `en.html#ai` is currently a design preview. Its tabs and email-step preview work, but the question and matching buttons do not call the API yet. Review the design before connecting live functions or publishing.
+The public site files were refreshed from `airikiku/airi-cv` commit `e4328e3` on 2026-12-01; its `index.html` matched the live GitHub Pages file byte for byte. The AI section sits directly above the existing footer.
+
+The interface at `index.html#ai` and `en.html#ai` is currently a design preview. Its tabs and email-step preview work, but the question and matching buttons do not call the API yet. Review the design before connecting live functions or enabling GitHub Pages.
 
 ## Architecture
 

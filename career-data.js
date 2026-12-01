@@ -36,7 +36,7 @@ window.CAREER_EXPLORER = {
     },
     {
       "id": "energy",
-      "name": "Energy Shares",
+      "name": "エナジーシェアーズ株式会社",
       "date": "2022.05 – 2023.10",
       "role": "Japan Market Expansion Lead",
       "place": "東京",
@@ -70,7 +70,7 @@ window.CAREER_EXPLORER = {
     },
     {
       "id": "wargaming",
-      "name": "Wargaming Japan",
+      "name": "ウォーゲーミングジャパン株式会社",
       "date": "2019.12 – 2022.02",
       "role": "マーケティングマネージャー",
       "place": "東京",
@@ -94,7 +94,7 @@ window.CAREER_EXPLORER = {
     },
     {
       "id": "cchannel",
-      "name": "C CHANNEL",
+      "name": "C CHANNEL株式会社",
       "date": "2016.12 – 2019.11",
       "role": "海外事業責任者（中国・台湾市場担当）",
       "place": "東京",
@@ -139,7 +139,7 @@ window.CAREER_EXPLORER = {
     },
     {
       "id": "dena",
-      "name": "DeNA / MyAnimeList",
+      "name": "株式会社ディー・エヌ・エー / MyAnimeList",
       "date": "2014.07 – 2016.08",
       "role": "マーケティング部 → MyAnimeList事業部（職務上の役割）",
       "place": "東京",
@@ -184,7 +184,7 @@ window.CAREER_EXPLORER = {
     },
     {
       "id": "ipsos",
-      "name": "Ipsos",
+      "name": "イプソス株式会社",
       "date": "2013.05 – 2014.07",
       "role": "海外リサーチマネージャー（担当業務名）",
       "place": "東京",
@@ -207,7 +207,7 @@ window.CAREER_EXPLORER = {
     },
     {
       "id": "kankyo",
-      "name": "環境経営戦略総研",
+      "name": "株式会社環境経営戦略総研",
       "date": "2011.08 – 2012.12",
       "role": "中国市場開拓（担当業務名）",
       "place": "東京",
@@ -241,7 +241,7 @@ window.CAREER_EXPLORER = {
     },
     {
       "id": "nihon",
-      "name": "日本製図器工業 上海支社",
+      "name": "日本製図器工業株式会社 上海支社",
       "date": "2009.07 – 2011.02",
       "role": "営業",
       "place": "上海",

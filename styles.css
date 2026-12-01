@@ -262,3 +262,38 @@ html[lang="en"] .capability-card h3{white-space:normal}
   html[lang="en"] .hero h1{font-size:clamp(40px,10vw,57px);letter-spacing:-.04em}
 }
 @media print{.language-switch{display:none!important}}
+
+/* Keep the remaining page sections on one spacing and heading scale. */
+@media screen{
+  main > .value-section{padding-block:72px 48px}
+  main > .value-section .section-heading h2,
+  main > .career-explorer .ce-heading h2,
+  main > .markets-section .markets-copy h2{font:700 clamp(34px,3.3vw,44px)/1.45 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+  main > .value-section .section-heading h2{margin-top:0}
+  main > .value-section .value-intro{font-size:15px;line-height:1.9}
+  main > .value-section .value-intro p,
+  main > .career-explorer .ce-heading p,
+  main > .hub .hub-lead,
+  main > .markets-section .markets-description{line-height:1.9!important}
+  main > .career-explorer{padding-block:72px}
+  main > .hub .hub-inner{padding-block:72px}
+  main > .markets-section{padding-top:72px}
+  main > .value-section .capability-card h3,
+  main > .career-explorer .ce-card h3{font:700 22px/1.6 var(--serif);letter-spacing:-.03em}
+  .footer-links{flex-wrap:wrap}
+  .footer-links a{white-space:nowrap}
+}
+@media screen and (max-width:600px){
+  main > .value-section{padding-block:48px 32px}
+  main > .value-section .section-heading h2{font-size:30px;line-height:1.5}
+  main > .value-section .value-intro{font-size:14px}
+  main > .career-explorer{padding-block:48px}
+  main > .hub .hub-inner{padding-block:48px 56px}
+  main > .markets-section{padding-top:48px}
+  main > .career-explorer .ce-heading h2,
+  main > .markets-section .markets-copy h2{font-size:30px;line-height:1.5}
+  main > .value-section .capability-card h3,
+  main > .career-explorer .ce-card h3{font-size:20px}
+  .footer-links{width:100%;justify-content:flex-start;gap:12px 20px;font-size:12px}
+  .footer-links a:last-child{margin-left:auto}
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="440" viewBox="0 0 520 440" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Read the market, enter the market, build growth</title>
+  <desc id="desc">A red path crosses three folded panels, representing market intelligence, international GTM, and growth.</desc>
+  <style>
+    .jp{font-family:'Noto Sans JP','Yu Gothic',sans-serif;font-size:15px;font-weight:700;fill:#17130f}
+    .en-stage{font-family:Manrope,Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.25px;fill:#17130f}
+    .en{font-family:Manrope,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.25px;fill:#7a6c5e}
+  </style>
+  <!-- A folded field map: three disciplines, one continuous route. -->
+  <path d="M24 96L174 121V334L24 309V96Z" fill="#e9e3d7" stroke="#b9ae9d" stroke-width="1.2"/>
+  <path d="M174 121L341 61V274L174 334V121Z" fill="#f8f5ee" stroke="#b9ae9d" stroke-width="1.2"/>
+  <path d="M341 61L496 90V303L341 274V61Z" fill="#e2d9cb" stroke="#b9ae9d" stroke-width="1.2"/>
+  <path d="M24 155L174 180M24 221L174 246M174 185L341 125M174 253L341 193M341 129L496 158M341 197L496 226" stroke="#c9c0b0" stroke-width="1"/>
+  <path d="M58 120V288M99 130V296M140 137V303M215 106V316M258 91V301M301 76V286M382 69V281M423 76V289M464 83V297" stroke="#c9c0b0" stroke-width="1" stroke-dasharray="2 7"/>
+  <path d="M47 274C92 274 120 258 174 255C228 252 241 194 304 188C369 181 404 132 470 123" stroke="#f3efe6" stroke-width="17" stroke-linecap="round"/>
+  <path d="M47 274C92 274 120 258 174 255C228 252 241 194 304 188C369 181 404 132 470 123" stroke="#b02a17" stroke-width="5" stroke-linecap="round"/>
+  <path d="M457 113L472 122L459 134" stroke="#b02a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="91" cy="270" r="9" fill="#f3efe6" stroke="#b02a17" stroke-width="3"/>
+  <circle cx="255" cy="211" r="9" fill="#f3efe6" stroke="#b02a17" stroke-width="3"/>
+  <circle cx="400" cy="150" r="9" fill="#f3efe6" stroke="#b02a17" stroke-width="3"/>
+  <path d="M91 270V235M255 211V160M400 150V110" stroke="#b02a17" stroke-width="1.4"/>
+  <circle cx="91" cy="235" r="2.5" fill="#b02a17"/>
+  <circle cx="255" cy="160" r="2.5" fill="#b02a17"/>
+  <circle cx="400" cy="110" r="2.5" fill="#b02a17"/>
+  <text x="24" y="27" class="en">RESEARCH</text>
+  <text x="176" y="27" class="en">MARKET ENTRY</text>
+  <text x="341" y="27" class="en">GROWTH</text>
+  <path d="M24 352H496" stroke="#b9ae9d" stroke-width="1"/>
+  <text x="24" y="382" class="en-stage">READ THE MARKET</text>
+  <text x="176" y="382" class="en-stage">ENTER THE MARKET</text>
+  <text x="341" y="382" class="en-stage">BUILD GROWTH</text>
+  <text x="24" y="408" class="en">INSIGHT</text>
+  <text x="176" y="408" class="en">INTERNATIONAL GTM</text>
+  <text x="341" y="408" class="en">GROWTH &amp; PRODUCT</text>
+</svg>

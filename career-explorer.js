@@ -18,7 +18,6 @@
     gtmShort:'Market entry & BD',researchShort:'Research & strategy',growthShort:'Growth & monetization',
     instructions:'Choose an area to see the relevant focus of each experience.',filtered:'Showing the selected expertise. Open an experience to explore its other dimensions.',count:n=>`${n} experiences`,
     details:'Explore experience',roleDetails:'View role & results',full:'Full experience',close:'Close ×',journey:'Career history',order:'Most recent first / 8 core experiences',
-    note:'myGorilla GmbH is a business partnership. Role descriptions at DeNA, Ipsos, and the Environmental Management Strategy Research Institute describe responsibilities rather than formal HR titles.',
     position:'Role & results',lens:'Explore this experience by focus',jump:'See this role in context:',timeline:'View in career history'
   } : {
     heading:'経験を、ふたつの視点から。',intro:'求める専門性から、関連する実績へ。または、これまでのキャリアを時系列で。各社での経験を、役割・取り組み・成果からご覧いただけます。',
@@ -28,7 +27,6 @@
     gtmShort:'市場参入・BD',researchShort:'市場調査・戦略',growthShort:'グロース・収益化',
     instructions:'関心のある領域を選ぶと、その視点で実績を表示します。',filtered:'選択した専門領域の取り組みを表示しています。詳しく見ると、同じ経験の別の側面も確認できます。',count:n=>`${n}件の経験`,
     details:'詳しく見る',roleDetails:'職務と成果を見る',full:'全体を見る',close:'閉じる ×',journey:'これまでのキャリア',order:'新しい順に表示 / 主な職務経験 8件',
-    note:'myGorilla GmbHは業務提携パートナーとしての活動です。DeNA・Ipsos・環境経営戦略総研の一部の役割名は、正式な人事職位ではなく担当業務を示します。',
     position:'職務と成果',lens:'この経験を読む視点',jump:'この経験を時系列で確認する：',timeline:'経歴一覧で見る'
   };
   const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -44,7 +42,7 @@
     <div class="ce-intro-line"><p id="ce-filter-description">${copy.instructions}</p><span id="ce-count" class="ce-count" role="status" aria-live="polite"></span></div>
     <div class="ce-filters" role="group" aria-label="${copy.skills}">${['all','gtm','research','growth'].map(key=>`<button class="ce-filter" data-filter="${key}" aria-pressed="${key==='all'}"><strong>${copy[key]}</strong><small>${copy[key+'Sub']}</small></button>`).join('')}</div>
     <div id="ce-cards" class="ce-cards"></div></section>
-    <section id="career" role="tabpanel" aria-labelledby="ce-career-tab" hidden><div class="ce-timeline-head"><h3>${copy.journey}</h3><p>${copy.order}</p></div><div id="ce-timeline"></div><p class="ce-footnote">${copy.note}</p></section>
+    <section id="career" role="tabpanel" aria-labelledby="ce-career-tab" hidden><div class="ce-timeline-head"><h3>${copy.journey}</h3><p>${copy.order}</p></div><div id="ce-timeline"></div></section>
     <dialog class="ce-dialog" id="ce-detail" aria-labelledby="ce-detail-title"><div class="ce-dialog-top"><span id="ce-dialog-position"></span><div class="ce-dialog-actions"><nav class="ce-dialog-language" aria-label="${en?'Language':'表示言語'}"><button data-language="ja" ${en?'':'aria-current="page"'}>JP</button><button data-language="en" ${en?'aria-current="page"':''}>EN</button></nav><button class="ce-close" id="ce-close" autofocus>${copy.close}</button></div></div><div class="ce-dialog-body"><h2 id="ce-detail-title"></h2><p id="ce-detail-meta" class="ce-dialog-meta"></p><p id="ce-detail-summary" class="ce-dialog-summary"></p><div id="ce-lens-nav" class="ce-lens-nav" role="group" aria-label="${copy.lens}"></div><div id="ce-lens-panel" class="ce-lens-panel" aria-live="polite"></div><p class="ce-dialog-footer">${copy.jump} <button id="ce-show-career">${copy.timeline}</button></p></div></dialog>`;
   const $ = id => document.getElementById('ce-'+id);
   const dialog = $('detail');
