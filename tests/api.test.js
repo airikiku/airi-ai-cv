@@ -32,3 +32,24 @@ test('personal email is rejected for visitor verification', async () => {
   assert.equal(res.statusCode, 400);
   assert.match(res.body.error, /work email/);
 });
+
+test('answer cites a public career source and logs the exchange', async () => {
+  process.env.OPENAI_API_KEY = 'test';
+  const calls = [];
+  global.fetch = async (url, options = {}) => {
+    calls.push({ url, options });
+    if (url.includes('claim_guest_question')) return new Response(JSON.stringify({ allowed: true }), { status: 200 });
+    if (url.includes('openai.com')) return new Response(JSON.stringify({ status: 'completed', output: [{ content: [{ type: 'output_text', text: 'Airi managed research projects. [ipsos]' }] }] }), { status: 200 });
+    if (url.includes('guest_sessions?')) return new Response(JSON.stringify([{ question_count: 1 }]), { status: 200 });
+    return new Response('{}', { status: 201 });
+  };
+  try {
+    const res = response();
+    await ask({ method: 'POST', headers: { origin: 'https://airikiku.github.io' }, body: { question: 'What did Airi do at Ipsos?', session, lang: 'en' } }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.remaining, 2);
+    assert.deepEqual(res.body.sources.map(s => s.id), ['ipsos']);
+    assert.equal(JSON.parse(calls.find(c => c.url.includes('openai.com')).options.body).store, false);
+    assert.equal(JSON.parse(calls.find(c => c.url.includes('/interactions')).options.body).source_ids[0], 'ipsos');
+  } finally { global.fetch = originalFetch; }
+});
