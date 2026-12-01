@@ -16,6 +16,7 @@ const translations = new Map([
   ['プロダクト', 'Products'],
   ['コンテンツ', 'Content'],
   ['AIで質問', 'AI Q&A'],
+  ['AIに聞く', 'Ask AI'],
   ['市場を越えて、', 'Across markets,'],
   ['成長を', 'driving '],
   ['つくる。', 'growth.'],
@@ -161,6 +162,12 @@ const attributes = new Map([
 ]);
 
 let html = readFileSync(join(root, 'index.html'), 'utf8');
+// The integrated AI UI is authored in both languages; preserve the English block.
+const englishAiSection = readFileSync(join(root, 'en.html'), 'utf8').match(/  <section class="ai-inline"[\s\S]*?(?=  <section class="building-section")/)?.[0];
+if (html.includes('<section class="ai-inline"')) {
+  if (!englishAiSection) throw new Error('Missing English AI UI section in en.html');
+  html = html.replace(/  <section class="ai-inline"[\s\S]*?(?=  <section class="building-section")/, 'AI_INLINE_ENGLISH_PLACEHOLDER\n');
+}
 for (const [source, english] of translations) {
   if (source.endsWith('.') && /[\u3040-\u30ff\u3400-\u9fff]/.test(source)) {
     translations.set(`${source.slice(0, -1)}。`, english);
@@ -186,6 +193,7 @@ const leftover = [...html.matchAll(/>([^<>]*[\u3040-\u30ff\u3400-\u9fff][^<>]*)<
   .map(match => (match[1] ?? match[2]).trim())
   .filter(text => text !== '小'); // The Xiaohongshu icon uses its original brand mark.
 if (leftover.length) throw new Error(`Untranslated content:\n${[...new Set(leftover)].join('\n')}`);
+if (englishAiSection) html = html.replace('AI_INLINE_ENGLISH_PLACEHOLDER\n', englishAiSection);
 
 const svg = readFileSync(join(root, 'assets/market-connections.svg'), 'utf8')
   .replace('市場を読み解く', 'Read the market')
