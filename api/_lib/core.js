@@ -87,7 +87,9 @@ export async function openai(instructions, input, json = false) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data.status === 'incomplete') { console.error('OpenAI', response.status, data); throw bad('AI service is temporarily unavailable.', 503); }
-  return (data.output || []).flatMap(item => item.content || []).filter(part => part.type === 'output_text').map(part => part.text).join('\n').trim();
+  const output = (data.output || []).flatMap(item => item.content || []).filter(part => part.type === 'output_text').map(part => part.text).join('\n').trim();
+  if (!output) throw bad('AI service returned no answer. Please retry.', 503);
+  return output;
 }
 
 export function matchedSourceIds(text) {

@@ -2,6 +2,8 @@
 
 Independent copy of the published Airi Kiku CV with an AI Q&A page, job description matching, a TimeRex booking link, and a private interaction viewer. The original `airi-cv` repository is untouched.
 
+The Japanese AI page is `ai.html`; the English page is `ai-en.html`. The copied CV pages link to the matching AI language.
+
 ## Architecture
 
 - GitHub Pages serves the static site at `https://airikiku.github.io/airi-ai-cv/`.
@@ -12,6 +14,8 @@ Independent copy of the published Airi Kiku CV with an AI Q&A page, job descript
 
 The job attachment is parsed in memory and is not stored. The pasted job text or uploaded filename (up to 2,000 characters), the AI result, session hash, and optional verified contact are stored. Anonymous browser sessions are limited to three Q&A requests total and three match requests per day. A visitor can clear browser storage or use another browser to get a new anonymous session; this is a practical UI limit, not strong identity enforcement. Email verification is required to continue Q&A after the third question.
 
+The work email check rejects common personal email domains, but it does not prove that the visitor represents the organization that owns the address. Successful OTP verification proves access to that mailbox.
+
 ## Setup
 
 1. Create a Supabase project and run `db/schema.sql` in its SQL editor. Keep Row Level Security enabled; the functions use the service role key only on the server.
@@ -21,11 +25,11 @@ The job attachment is parsed in memory and is not stored. The pasted job text or
 5. Publish the repository's root from `main` with GitHub Pages. The URL will be `https://airikiku.github.io/airi-ai-cv/`. Open `ai.html` for the AI features.
 6. Visit `admin.html`, request an email code with `ADMIN_EMAIL`, and sign in to view the latest 200 interactions. The same records can be inspected directly in Supabase's `interactions` and `visitors` tables.
 
-Do not commit `.env` files or service keys. `config.js` is public and contains only the API origin and booking link. Configure `ALLOWED_ORIGIN=https://airikiku.github.io` in production. Review the privacy notice and retention period before inviting visitors; the current schema does not automatically delete records.
+Do not commit `.env` files or service keys. `config.js` is public and contains only the API origin and booking link. Configure `ALLOWED_ORIGIN=https://airikiku.github.io` in production. Set a retention period and publish a privacy notice before inviting visitors; the current schema does not automatically delete records.
 
 ## Career facts
 
-Run `npm run build:knowledge` whenever `career-data.js` changes. This creates `api/_lib/knowledge.json` from the Japanese and English public career explorer. Do not copy private `career-os` source files into this repository.
+Run `npm run build:knowledge` whenever `career-data.js` changes. This creates `api/_lib/knowledge.json` from the Japanese and English public career explorer. Run `npm run build:pages` after editing `index.html`, `career-data.js`, or `ai.html` to rebuild both English pages. Do not copy private `career-os` source files into this repository.
 
 ## Local checks
 

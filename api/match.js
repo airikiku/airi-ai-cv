@@ -42,6 +42,7 @@ export default async function handler(req, res) {
     const output = await openai(instructions, `Remote allowed: ${remote}\n\nJOB DESCRIPTION:\n${jd}`, true);
     let result;
     try { result = JSON.parse(output); } catch { throw bad('The match report could not be generated. Please retry.', 503); }
+    if (!result || typeof result !== 'object' || Array.isArray(result)) throw bad('The match report could not be generated. Please retry.', 503);
     const valid = new Set(sourceLinks.map(s => s.id));
     result.strengths = (Array.isArray(result.strengths) ? result.strengths : []).filter(s => typeof s.claim === 'string' && valid.has(s.source_id)).slice(0, 6);
     result.gaps = (Array.isArray(result.gaps) ? result.gaps : []).filter(x => typeof x === 'string').slice(0, 6);
