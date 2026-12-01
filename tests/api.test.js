@@ -38,9 +38,8 @@ test('answer cites a public career source and logs the exchange', async () => {
   const calls = [];
   global.fetch = async (url, options = {}) => {
     calls.push({ url, options });
-    if (url.includes('claim_guest_question')) return new Response(JSON.stringify({ allowed: true }), { status: 200 });
+    if (url.includes('claim_guest_question')) return new Response(JSON.stringify({ allowed: true, remaining: 2 }), { status: 200 });
     if (url.includes('openai.com')) return new Response(JSON.stringify({ status: 'completed', output: [{ content: [{ type: 'output_text', text: 'Airi managed research projects. [ipsos]' }] }] }), { status: 200 });
-    if (url.includes('guest_sessions?')) return new Response(JSON.stringify([{ question_count: 1 }]), { status: 200 });
     return new Response('{}', { status: 201 });
   };
   try {

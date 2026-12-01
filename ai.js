@@ -49,6 +49,12 @@ document.querySelectorAll('[data-prompt]').forEach(button => button.addEventList
 $('close-dialog').addEventListener('click', () => $('verify-dialog').close());
 $('language').textContent = english ? 'JP' : 'EN'; $('language').addEventListener('click', () => { location.href = english ? 'ai.html' : 'ai-en.html'; });
 if (config.bookingUrl) { $('booking-link').href = config.bookingUrl; $('booking-link').hidden = false; $('booking-pending').hidden = true; }
+if (config.apiBase || !location.hostname.endsWith('github.io')) {
+  fetch(`${(config.apiBase || location.origin).replace(/\/$/, '')}/api/status?session=${encodeURIComponent(session)}`, { headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {} })
+    .then(response => response.ok ? response.json() : null)
+    .then(data => { if (data) $('remaining').textContent = data.remaining === null ? tr('メール確認済み', 'Email verified') : tr(`登録不要の残り ${data.remaining} 問`, `${data.remaining} questions without signup left`); })
+    .catch(() => {});
+}
 
 function contact() { return { email: $('email').value.trim(), name: $('visitor-name').value.trim(), title: $('visitor-title').value.trim(), session }; }
 $('send-code').addEventListener('click', async () => {
