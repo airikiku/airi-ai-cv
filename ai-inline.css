@@ -62,9 +62,19 @@
 .ai-chat-launcher-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:white;font-size:18px}
 .ai-chat-launcher-arrow{margin-left:7px;font-size:18px;line-height:1}
 .ai-chat-open .ai-chat-launcher{visibility:hidden;pointer-events:none}
-.ai-chat-panel{position:fixed;z-index:36;top:0;right:0;width:min(420px,100vw);height:100dvh;display:flex;flex-direction:column;background:#f8f5ee;border-left:1px solid var(--ink);box-shadow:-10px 0 35px #17130f24;transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility .28s}
+.ai-chat-panel{position:fixed;z-index:36;right:24px;bottom:24px;width:min(var(--ai-chat-width,430px),calc(100vw - 48px));height:min(620px,calc(100dvh - 48px));display:flex;flex-direction:column;background:#f8f5ee;border:1px solid var(--ink);box-shadow:0 12px 38px #17130f30;transform:translateX(calc(100% + 48px));visibility:hidden;transition:transform .28s ease,visibility .28s}
 .ai-chat-panel.is-open{transform:translateX(0);visibility:visible}
+.ai-chat-panel[data-mode="book"]{height:min(440px,calc(100dvh - 48px))}
+.ai-chat-resize{position:absolute;z-index:2;left:-7px;top:18px;bottom:18px;width:14px;cursor:ew-resize;touch-action:none}
+.ai-chat-resize:after{content:'';position:absolute;left:5px;top:calc(50% - 30px);width:4px;height:60px;border-radius:4px;background:var(--red);opacity:.65}
+.ai-chat-resize:hover:after,.ai-chat-resize:focus-visible:after,.ai-chat-resize.is-dragging:after{opacity:1;width:5px}
+.ai-chat-resize:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .ai-chat-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:22px 24px;background:var(--ink);color:var(--paper)}
+.ai-chat-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;border-bottom:1px solid var(--ink);background:var(--paper)}
+.ai-chat-tabs button{padding:10px 4px;border-right:1px solid var(--rule);background:transparent;font-size:11px;font-weight:700;text-align:center}
+.ai-chat-tabs button:last-child{border-right:0}
+.ai-chat-tabs button.is-active{background:var(--ink);color:var(--paper)}
+.ai-chat-tabs button:not(.is-active):hover{background:#e9e3d7}
 .ai-chat-eyebrow{font:800 10px var(--latin);letter-spacing:.16em;color:#d0a195}
 .ai-chat-top h2{font-size:22px;line-height:1.5;margin-top:5px}
 .ai-chat-close{flex:none;width:34px;height:34px;display:grid;place-items:center;background:transparent;color:var(--paper);border:1px solid #ffffff75;font:400 27px/1 var(--sans)}
@@ -95,7 +105,14 @@
 .ai-chat-compose-bottom button{flex:none;background:var(--red);color:#fff;padding:8px 13px;font-size:11px;font-weight:700}
 .ai-chat-compose-bottom button:hover{background:var(--ink)}
 .ai-chat-compose .ai-inline-preview-note{margin:6px 0 0;min-height:0}
-@media(min-width:1500px){body.ai-chat-open{padding-right:420px}}
-@media(max-width:580px){.ai-chat-launcher{right:15px;bottom:15px;padding:9px 12px;font-size:11px}.ai-chat-panel{width:100vw}.ai-chat-top{padding:17px 18px}.ai-chat-scroll{padding:18px}.ai-chat-compose{padding-inline:18px}}
+.ai-chat-feature{min-height:0;flex:1;overflow-y:auto;padding:26px 24px}
+.ai-chat-feature[hidden],.ai-chat-scroll[hidden],.ai-chat-compose[hidden]{display:none!important}
+.ai-chat-feature-kicker{font:800 10px var(--latin);letter-spacing:.12em;color:var(--red)}
+.ai-chat-feature h3{font-size:24px;line-height:1.5;margin:12px 0}
+.ai-chat-feature>p{color:var(--muted);font-size:12px;line-height:1.9}
+.ai-chat-feature .ai-inline-form{margin-top:15px}
+.ai-chat-feature .ai-inline-form textarea{min-height:110px}
+.ai-chat-feature .ai-booking-note{margin-top:26px}
+@media(max-width:700px){.ai-chat-launcher{right:15px;bottom:15px;padding:9px 12px;font-size:11px}.ai-chat-panel,.ai-chat-panel[data-mode="book"]{right:0;bottom:0;width:100vw;height:100dvh;border:0}.ai-chat-resize{display:none}.ai-chat-top{padding:17px 18px}.ai-chat-scroll,.ai-chat-feature{padding:18px}.ai-chat-compose{padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){.ai-chat-panel,.ai-chat-launcher{transition:none}}
 @media print{.ai-chat-launcher,.ai-chat-panel{display:none!important}}
