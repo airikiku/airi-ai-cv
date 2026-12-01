@@ -187,7 +187,6 @@ html = html.replace(/\b(alt|aria-label|data-gallery-alt|content)="([^"]*)"/g, (m
   return attributes.has(value) ? `${name}="${attributes.get(value)}"` : match;
 });
 html = html.replace(/^[\t ]+$/gm, '');
-html = html.replace('<a href="ai.html">AI Q&A</a>', '<a href="ai-en.html">AI Q&A</a>');
 
 const leftover = [...html.matchAll(/>([^<>]*[\u3040-\u30ff\u3400-\u9fff][^<>]*)<|\b(?:alt|aria-label|data-gallery-alt|content)="([^"]*[\u3040-\u30ff\u3400-\u9fff][^"]*)"/g)]
   .map(match => (match[1] ?? match[2]).trim())
