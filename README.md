@@ -4,7 +4,7 @@ Independent copy of the published Airi Kiku CV, with AI Q&A, job matching, and b
 
 The public site files were refreshed from `airikiku/airi-cv` commit `e4328e3` on 2026-12-01; its `index.html` matched the live GitHub Pages file byte for byte. The AI section sits directly above the existing footer.
 
-The interface at `index.html#ai` and `en.html#ai` is currently a design preview. Its tabs and email-step preview work, but the question and matching buttons do not call the API yet. Review the design before connecting live functions or enabling GitHub Pages.
+The interface at `index.html` and `en.html` is currently a design preview. A fixed button and the “Ask AI” navigation item open a right-side chat panel while the page remains scrollable. The section above the footer contains job matching and meeting booking, plus another chat entry point. Email-step preview works, but question and matching buttons do not call the API yet. Review the design before connecting live functions or enabling GitHub Pages.
 
 ## Architecture
 
